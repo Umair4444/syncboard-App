@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Deep space backgrounds */
+  --background: hsl(228, 12%, 8%);
+  --background-secondary: hsl(230, 15%, 12%);
+  --foreground: hsl(0, 0%, 95%);
+
+  /* Glassmorphic surfaces */
+  --glass: hsla(230, 15%, 12%, 0.3);
+  --glass-hover: hsla(230, 15%, 15%, 0.4);
+  --glass-border: hsla(0, 0%, 100%, 0.1);
+
+  /* Neon color palette */
+  --neon-cyan: hsl(180, 100%, 50%);
+  --neon-purple: hsl(270, 100%, 70%);
+  --neon-pink: hsl(320, 100%, 50%);
+  --neon-blue: hsl(210, 100%, 60%);
+
+  /* Card system with glassmorphism */
+  --card: hsla(230, 15%, 12%, 0.4);
+  --card-foreground: hsl(0, 0%, 95%);
+  --card-border: hsla(0, 0%, 100%, 0.1);
+
+  /* Interactive elements */
+  --primary: hsl(180, 100%, 50%);
+  --primary-foreground: hsl(228, 12%, 8%);
+  --primary-glow: hsla(180, 100%, 50%, 0.3);
+
+  --secondary: hsl(270, 100%, 70%);
+  --secondary-foreground: hsl(0, 0%, 95%);
+  --secondary-glow: hsla(270, 100%, 70%, 0.3);
+
+  --accent: hsl(320, 100%, 50%);
+  --accent-foreground: hsl(0, 0%, 95%);
+  --accent-glow: hsla(320, 100%, 50%, 0.3);
+
+  /* Status colors */
+  --success: hsl(120, 100%, 50%);
+  --success-glow: hsla(120, 100%, 50%, 0.3);
+  --warning: hsl(45, 100%, 55%);
+  --warning-glow: hsla(45, 100%, 55%, 0.3);
+  --destructive: hsl(0, 100%, 60%);
+  --destructive-glow: hsla(0, 100%, 60%, 0.3);
+
+  /* UI elements */
+  --muted: hsl(230, 15%, 20%);
+  --muted-foreground: hsl(0, 0%, 70%);
+  --border: hsla(0, 0%, 100%, 0.1);
+  --input: hsla(230, 15%, 12%, 0.6);
+  --ring: hsl(180, 100%, 50%);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    hsl(180, 100%, 50%),
+    hsl(270, 100%, 70%)
+  );
+  --gradient-secondary: linear-gradient(
+    135deg,
+    hsl(270, 100%, 70%),
+    hsl(320, 100%, 50%)
+  );
+  --gradient-background: linear-gradient(
+    135deg,
+    hsl(228, 12%, 8%),
+    hsl(230, 15%, 12%)
+  );
+  --gradient-glass: linear-gradient(
+    135deg,
+    hsla(230, 15%, 12%, 0.3),
+    hsla(230, 15%, 15%, 0.1)
+  );
+
+  /* Animations and effects */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --glow-radius: 0 0 20px;
+  --glow-radius-lg: 0 0 40px;
+
+  --radius: 0.75rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* text colors */
+.text-neon-cyan {
+  color: var(--neon-cyan);
+}
+
+.text-neon-purple {
+  color: var(--neon-purple);
+}
+
+.text-neon-pink {
+  color: var(--neon-pink);
+}
+
+.text-neon-blue {
+  color: var(--neon-blue);
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: var(--glass); /* keep the full hsla value */
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-hover {
+  transition: var(--transition-smooth);
+}
+
+.glass-hover:hover {
+  background: var(--glass-hover); /* hsla with alpha works directly */
+  border-color: color-mix(
+    in srgb,
+    var(--primary) 30%,
+    transparent
+  ); /* replaces /0.3 */
+  box-shadow: var(--glow-radius) var(--primary-glow); /* hsla already includes alpha */
+}
+
+/* Neon glow effects */
+.glow-primary {
+  box-shadow: var(--glow-radius) (var(--primary-glow));
+}
+.glow-primary:hover {
+  box-shadow: var(--glow-radius) var(--neon-purple);
+  background: var(--neon-pink);
+}
+
+.glow-secondary {
+  box-shadow: var(--glow-radius) hsl(var(--secondary-glow));
+}
+
+.glow-accent {
+  box-shadow: var(--glow-radius) hsl(var(--accent-glow));
+}
+
+.glow-lg {
+  box-shadow: var(--glow-radius-lg) hsl(var(--primary-glow));
+}
+
+/* Animated gradients */
+.gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.gradient-secondary {
+  background: var(--gradient-secondary);
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cyberpunk animations */
+.cyber-pulse {
+  animation: cyber-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Grid pattern overlay */
+.cyber-grid {
+  background-image: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--primary) 10%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--primary) 10%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 20px 20px;
+}
+
+@keyframes cyber-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: var(--glow-radius) hsl(var(--primary-glow));
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: var(--glow-radius-lg) hsl(var(--primary-glow));
+  }
+}
+
+/* Scrollbar track */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background-color: var(--background); /* track color */
+}
+
+/* Scrollbar thumb (decoration bar) */
+::-webkit-scrollbar-thumb {
+  background-color: var(--neon-cyan); /* red thumb */
+  border-radius: 9999px; /* rounded corners */
+  border: 2px solid transparent; /* optional padding effect */
+  background-clip: content-box;
+}
+
+/* Scrollbar track background (optional) */
+::-webkit-scrollbar-track {
+  background: var(--background);
+  border-radius: 9999px;
+}
