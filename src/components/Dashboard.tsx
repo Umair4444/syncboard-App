@@ -5,7 +5,7 @@ import { KPICard } from "@/components/KPICard";
 import { RevenueChart } from "@/components/RevenueChart";
 import { StatusChart } from "@/components/StatusChart";
 import { ClientTable } from "@/components/ClientTable";
-import { Chatbot, WebhookData } from "@/components/ChatBot";
+import { Chatbot } from "@/components/ChatBot";
 import { Button } from "@/components/ui/button";
 import {
   Users,
@@ -17,7 +17,6 @@ import {
   Zap,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
 
 // ------------------ Types ------------------
 export interface ClientData {
@@ -37,21 +36,12 @@ export function Dashboard() {
     GOOGLE_SHEETS_CSV_URL
   );
   const { toast } = useToast();
-  const [webhookData, setWebhookData] = useState<WebhookData | null>(null);
 
   const handleRefresh = async () => {
     await refetch();
     toast({
       title: "Data Refreshed",
       description: "Dashboard data has been updated successfully.",
-    });
-  };
-
-  const handleWebhookUpdate = (newData: WebhookData) => {
-    setWebhookData(newData);
-    toast({
-      title: "Webhook Data Updated",
-      description: "Dashboard updated with webhook data.",
     });
   };
 
@@ -203,17 +193,11 @@ export function Dashboard() {
             Dashboard automatically refreshes on page load • Last updated:{" "}
             {new Date().toLocaleTimeString()}
           </p>
-          {webhookData && (
-            <p className="text-primary text-sm mt-2">
-              ✅ Webhook data received:{" "}
-              {new Date(webhookData.timestamp).toLocaleTimeString()}
-            </p>
-          )}
         </div>
       </div>
 
       {/* Chatbot */}
-      <Chatbot onWebhookUpdate={handleWebhookUpdate} />
+      <Chatbot />
     </div>
   );
 }
